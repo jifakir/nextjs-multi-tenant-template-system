@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { Tenant } from './tenant';
+import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
 
 // Import all available templates
 import HomeOneTemplate from '@/templates/home_one/HomeOneTemplate';
@@ -42,9 +43,11 @@ export default function TemplateLoader({ tenant, children, pageProps }: Template
   }
   
   return (
-    <TemplateComponent tenant={tenant} pageProps={pageProps}>
-      {children}
-    </TemplateComponent>
+    <AnalyticsProvider tenant={tenant}>
+      <TemplateComponent tenant={tenant} pageProps={pageProps}>
+        {children}
+      </TemplateComponent>
+    </AnalyticsProvider>
   );
 }
 

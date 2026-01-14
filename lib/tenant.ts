@@ -6,6 +6,11 @@ export interface Tenant {
   theme: string; // Template name (e.g., 'home_one', 'home_two', 'home_seven')
   status: number;
   onlineStatus: number;
+  // Analytics configuration
+  googleAnalyticsId?: string; // GA4 Measurement ID (e.g., 'G-XXXXXXXXXX')
+  googleTagManagerId?: string; // GTM Container ID (e.g., 'GTM-XXXXXXX')
+  facebookPixelId?: string; // Facebook Pixel ID
+  customAnalytics?: Record<string, any>; // For other analytics platforms
 }
 
 // Mock tenant data - In real app, fetch from API/database
@@ -16,6 +21,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_one',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-XXXXXXXXXX', // Replace with actual GA4 ID
   },
   'jane': {
     id: 2,
@@ -23,6 +29,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_two',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-YYYYYYYYYY', // Replace with actual GA4 ID
   },
   'bob': {
     id: 3,
@@ -30,6 +37,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_seven',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-ZZZZZZZZZZ', // Replace with actual GA4 ID
   },
   'ecommerce': {
     id: 4,
@@ -37,6 +45,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_seven',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-ECOMMERCE1', // E-commerce tenant GA ID
   },
   'business': {
     id: 5,
@@ -44,6 +53,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_two',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-BUSINESS01', // Business tenant GA ID
   },
   'portfolio': {
     id: 6,
@@ -51,6 +61,7 @@ const tenants: Record<string, Tenant> = {
     theme: 'home_one',
     status: 1,
     onlineStatus: 1,
+    googleAnalyticsId: 'G-PORTFOLIO1', // Portfolio tenant GA ID
   },
 };
 
@@ -107,4 +118,3 @@ export function identifyTenant(host: string, pathname: string): Tenant | null {
 export function getTenantTemplate(tenant: Tenant): string {
   return tenant.theme || 'home_one'; // Default template
 }
-
