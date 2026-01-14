@@ -1,0 +1,54 @@
+/* templates/home_two/components/Footer.module.css */
+
+.footer {
+  background: #2c3e50;
+  color: white;
+  padding: 3rem 0 1rem;
+  margin-top: 4rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footerSection h3,
+.footerSection h4 {
+  margin-bottom: 1rem;
+  color: #3498db;
+}
+
+.footerSection p {
+  margin: 0.5rem 0;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.footerSection a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 0.5rem 0;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.footerSection a:hover {
+  opacity: 1;
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
