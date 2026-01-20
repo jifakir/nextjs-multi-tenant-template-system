@@ -58,3 +58,16 @@
   width: 100%;
 }
 
+.nav a.active {
+  color: #3498db;
+}
+
+.nav a.active::after {
+  width: 100%;
+}
+
+.logo a {
+  text-decoration: none;
+  color: inherit;
+}
+

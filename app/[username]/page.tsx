@@ -26,7 +26,14 @@ export default async function TenantHomePage({ params }: PageProps) {
   // const tenantData = await fetchTenantData(tenant.id);
 
   return (
-    <TemplateLoader tenant={tenant}>
+    <TemplateLoader 
+      tenant={tenant} 
+      pageProps={{
+        currentPage: 'home',
+        pagePath: '',
+        pages: [],
+      }}
+    >
       {/* Additional page-specific content can go here */}
     </TemplateLoader>
   );

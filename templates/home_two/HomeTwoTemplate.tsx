@@ -6,58 +6,39 @@ import React from 'react';
 import { Tenant } from '@/lib/tenant';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import { pages } from './pages';
 import styles from './HomeTwoTemplate.module.css';
 
 interface HomeTwoTemplateProps {
   tenant: Tenant;
-  pageProps?: any;
+  pageProps?: {
+    currentPage?: string;
+    pagePath?: string;
+    pages?: string[];
+  };
   children?: React.ReactNode;
 }
 
 export default function HomeTwoTemplate({ tenant, children, pageProps }: HomeTwoTemplateProps) {
+  // Get current page (default to 'home')
+  const currentPage = pageProps?.currentPage || 'home';
+  
+  // Get the appropriate page component
+  const PageComponent = pages[currentPage] || pages['home'];
+  
   return (
     <div className={styles.container}>
-      <Header tenant={tenant} />
+      <Header tenant={tenant} currentPage={currentPage} />
       
       <main className={styles.main}>
-        {/* Hero Section - Template Two Style (Different Layout) */}
-        <section className={styles.hero}>
-          <div className={styles.heroLeft}>
-            <h1 className={styles.heroTitle}>Welcome to {tenant.username}'s Website</h1>
-            <p className={styles.heroSubtitle}>Template Two - Professional Business Design</p>
-            <div className={styles.buttonGroup}>
-              <button className={styles.primaryButton}>Learn More</button>
-              <button className={styles.secondaryButton}>Contact Us</button>
-            </div>
-          </div>
-          <div className={styles.heroRight}>
-            <div className={styles.heroImage}>Image Placeholder</div>
-          </div>
-        </section>
+        {/* Render the appropriate page component */}
+        {PageComponent ? (
+          <PageComponent tenant={tenant} />
+        ) : (
+          <div>Page not found: {currentPage}</div>
+        )}
         
-        {/* Services Section - Different from Template One */}
-        <section className={styles.services}>
-          <h2 className={styles.sectionTitle}>Our Services</h2>
-          <div className={styles.serviceList}>
-            <div className={styles.serviceItem}>
-              <div className={styles.serviceIcon}>📊</div>
-              <h3>Service 1</h3>
-              <p>Professional service description</p>
-            </div>
-            <div className={styles.serviceItem}>
-              <div className={styles.serviceIcon}>💼</div>
-              <h3>Service 2</h3>
-              <p>Professional service description</p>
-            </div>
-            <div className={styles.serviceItem}>
-              <div className={styles.serviceIcon}>🎯</div>
-              <h3>Service 3</h3>
-              <p>Professional service description</p>
-            </div>
-          </div>
-        </section>
-        
-        {/* Dynamic content */}
+        {/* Additional dynamic content from pages */}
         {children}
       </main>
       

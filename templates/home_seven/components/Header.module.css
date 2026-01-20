@@ -120,6 +120,23 @@
   color: #f5576c;
 }
 
+.nav a.active {
+  color: #f5576c;
+  font-weight: 600;
+}
+
+.logo a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cart a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
