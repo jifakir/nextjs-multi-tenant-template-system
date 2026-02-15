@@ -15,6 +15,7 @@ interface HomeSevenTemplateProps {
     currentPage?: string;
     pagePath?: string;
     pages?: string[];
+    product?: any; // Product data for product pages
   };
   children?: React.ReactNode;
 }
@@ -33,7 +34,7 @@ export default function HomeSevenTemplate({ tenant, children, pageProps }: HomeS
       <main className={styles.main}>
         {/* Render the appropriate page component */}
         {PageComponent ? (
-          <PageComponent tenant={tenant} />
+          <PageComponent tenant={tenant} product={pageProps?.product} />
         ) : (
           <div>Page not found: {currentPage}</div>
         )}
