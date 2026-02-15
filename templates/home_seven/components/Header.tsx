@@ -38,6 +38,7 @@ export default function Header({ tenant, currentPage }: HeaderProps) {
   
   const navItems = [
     { label: 'Home', page: 'home' },
+    { label: 'Products', page: 'products' },
     { label: 'About', page: 'about' },
     { label: 'Cart', page: 'cart' },
     { label: 'Settings', page: 'settings' },
